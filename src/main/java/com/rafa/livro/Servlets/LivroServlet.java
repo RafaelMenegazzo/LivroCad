@@ -4,6 +4,10 @@
  */
 package com.rafa.livro.Servlets;
 
+import com.rafa.livro.DAO.DistribuidoraDAO;
+import com.rafa.livro.DAO.LivroDAO;
+import com.rafa.livro.model.Distribuidora;
+import com.rafa.livro.model.Livro;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
@@ -16,7 +20,7 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author rafael
  */
-@WebServlet(name = "LivroServlet", urlPatterns = {"/LivroServlet"})
+@WebServlet("/livro")
 public class LivroServlet extends HttpServlet {
 
     /**
@@ -30,19 +34,23 @@ public class LivroServlet extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        response.setContentType("text/html;charset=UTF-8");
-        try (PrintWriter out = response.getWriter()) {
-            /* TODO output your page here. You may use following sample code. */
-            out.println("<!DOCTYPE html>");
-            out.println("<html>");
-            out.println("<head>");
-            out.println("<title>Servlet LivroServlet</title>");
-            out.println("</head>");
-            out.println("<body>");
-            out.println("<h1>Servlet LivroServlet at " + request.getContextPath() + "</h1>");
-            out.println("</body>");
-            out.println("</html>");
-        }
+        
+        Livro l = new Livro();
+        LivroDAO ll = LivroDAO.getInstance();
+        DistribuidoraDAO dd = DistribuidoraDAO.getInstance();
+        int id = Integer.parseInt(request.getParameter("dSelect"));
+        Distribuidora d = dd.retDist(id);
+        
+        l.setNome(request.getParameter("nome"));
+        l.setGenero(request.getParameter("gen"));
+        l.setDist(d);
+        
+        ll.inserir(l);
+        
+        response.sendRedirect("index.jsp");
+        
+        
+        
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
