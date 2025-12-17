@@ -1,0 +1,8 @@
+com/rafa/livro/model/Distribuidora.class
+com/rafa/livro/Servlets/LivroServlet.class
+com/rafa/livro/model/Livro.class
+com/rafa/livro/resources/JakartaEE10Resource.class
+com/rafa/livro/JakartaRestConfiguration.class
+com/rafa/livro/DAO/LivroDAO.class
+com/rafa/livro/Servlets/DistribuidoraServlet.class
+com/rafa/livro/DAO/DistribuidoraDAO.class
